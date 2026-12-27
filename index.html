@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zestify</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <img class="logo" src="logo.webp">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Пошук товару...">
+            <button id="searchBtn" class="btn">Шукати</button>
+        </div>
+        <ul class="wm">
+            <li><a href="#products-grid" class="menu-elements" >Каталог</a></li>
+            <li><a href="#advantages" class="menu-elements" >Переваги</a></li>
+            <li><a href="#discount" class="menu-elements" >Знижка 10%</a></li>  
+        </ul>
+        <button class="btn-basket" id="basket" onclick="toggleCart()">🛒 Кошик <span id="cart-count">0</span></button>
+    </header>
+    <main>
+        
+        <div class="category-select-wrapper">
+            <select id="category-select" class="category-select" onchange="changeCategory(this.value)">
+                <option value="all">Усі</option>
+                <option value="electronics">Електроніка</option>
+                <option value="accessories">Аксесуари</option>
+                <option value="home">Для дому</option>
+            </select>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+
+        
+
+        <div class="cart-overlay" id="cart-overlay">
+            <div class="cart-drawer">
+                <div class="cart-header">
+                    <h3>Ваш кошик</h3>
+                    <button class="close-cart" onclick="toggleCart()">&times;</button>
+                </div>
+                <div class="cart-items" id="cart-items">
+                    <p class="empty-cart">Кошик поки порожній</p>
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <span>Разом:</span>
+                        <span id="cart-total">0 ₴</span>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">Оформити замовлення</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="advantages-section" id="advantages">
+            <h2 class="advantages-title">Чому обирають Zestify</h2>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-number">01</div>
+                    <h3>Швидка відправка</h3>
+                    <p>Відправляємо замовлення в день оформлення Новою Поштою та кур'єрськими службами.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-number">02</div>
+                    <h3>Гарантія та повернення</h3>
+                    <p>14 днів на обмін або повернення товару без зайвих питань і бюрократії.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-number">03</div>
+                    <h3>Зручна оплата</h3>
+                    <p>Сплачуйте онлайн карткою або при отриманні у відділенні після огляду.</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-number">04</div>
+                    <h3>Перевірена якість</h3>
+                    <p>Кожен товар проходить перевірку перед відправкою клієнту.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="discount-section" id="discount">
+            <div class="discount-badge">Знижка 10%</div>
+            <h2>Отримайте знижку на перше замовлення</h2>
+            <p>Підпишіться на розсилку Zestify, щоб першими дізнаватися про новинки та закриті розпродажі.</p>
+            <form class="discount-form" onsubmit="subscribeDiscount(event)">
+                <input type="email" id="discount-email" class="discount-input" placeholder="Ваш email" required>
+                <button type="submit" class="discount-btn">Отримати</button>
+            </form>
+        </section>
+    </main>
+    <footer class="site-footer" id="contacts">
+        <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="footer-logo">Zestify</a>
+                <p>Сучасний інтернет-магазин мінімалістичних товарів для роботи, дому та повсякденного життя.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Покупцям</h4>
+                <ul class="footer-links">
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#advantages">Доставка та оплата</a></li>
+                    <li><a href="#advantages">Повернення та обмін</a></li>
+                    <li><a href="#discount">Знижка 10%</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Компанія</h4>
+                <ul class="footer-links">
+                    <li><a href="#advantages">Про бренд</a></li>
+                    <li><a href="#contacts">Публічна оферта</a></li>
+                    <li><a href="#contacts">Політика конфіденційності</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:support@zestify.store">support@zestify.store</a></li>
+                    <li><a href="tel:+380990000000">+38 (099) 000-00-00</a></li>
+                    <li class="footer-hours">Пн–Нд: 09:00 – 20:00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Zestify. Всі права захищені.</span>
+            <span>Visa &bull; Mastercard &bull; Apple Pay</span>
+        </div>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>
